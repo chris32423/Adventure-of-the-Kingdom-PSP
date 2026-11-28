@@ -1,0 +1,22 @@
+name: Build Adventure of the Kingdom PSP
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: pspdev/pspdev:latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Build PSP game
+        run: make
+      - name: Upload EBOOT.PBP
+        uses: actions/upload-artifact@v4
+        with:
+          name: Adventure-of-the-Kingdom-EBOOT
+          path: EBOOT.PBP
